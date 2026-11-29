@@ -6,6 +6,12 @@
 - Verified the WebGPU renderer initialized, started the emulator, and confirmed the BASIC prompt was detected with POWER on. The emulator remains running at x1.
 - Current browser page ID: `c9c5d718-f815-4178-a479-23ca12aaef6c`. No source code or build artifacts were changed.
 
+## Restarting release WASM with WebGPU
+
+- The previous shared browser page IDs were no longer available. Opened a fresh page using the existing release WASM artifacts at `http://127.0.0.1:8000/dev/src/4051-Emulator/rs/4051-Emulator-rs/platforms/wasm/browser/?release-webgpu=20261120-0252`.
+- Verified WebGPU was active, started the emulator, and confirmed the BASIC prompt with POWER on. It remains running at x1.
+- Current browser page ID: `0a17aa2e-53a1-4bcb-8399-65c334aa3e01`. No source code or build artifacts were changed.
+
 ## Refining the Controls tab front panel
 
 - Replaced the ten combined user-key buttons with 20 separate buttons, numbered 1-20 in row-major order in a four-by-five grid under “User Definable.” Keys 1-10 use their unshifted Tek codes; keys 11-20 use the same codes with a fixed Shift override, independent of host Shift state.
