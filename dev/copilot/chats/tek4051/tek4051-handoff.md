@@ -1,6 +1,16 @@
 # Tektronix 4051 Emulator Handoff
 
-Updated: 22 November 2026 (Release WASM validation page is running with Extended WebGPU at `http://127.0.0.1:8000/dev/src/4051-Emulator/rs/4051-Emulator-rs/platforms/wasm/browser/?renderer=extended&build=editor-run-fix-20261122`; the older unshared page was not changed.)
+Updated: 27 November 2026 (Release WASM emulator is running with Extended WebGPU at `http://127.0.0.1:8000/dev/src/4051-Emulator/rs/4051-Emulator-rs/platforms/wasm/browser/?renderer=extended&build=20261127-1933`; BASIC prompt detected. Flash Drive import investigation found the shared directory's 91-file Battlestar set imports in 32–35 ms after selection in isolated Chromium; the user's reported delay was not reproduced.)
+
+## Investigating slow Flash Drive imports - 2026-11-27
+
+The shared page contains 91 Battlestar files totaling 1,940,296 bytes, matching the repository's 91-file `web/FlashDrive/Battlestar` folder. In three fresh headless Chromium pages using the release WASM, that exact fixture imported in 32, 34, and 35 ms from Playwright file selection completing to the final success status; the worker accounted for 27, 26, and 26 ms. This test is synthetic browser file selection and does not include time spent in the native file chooser or slow external storage, so it does not reproduce or explain the user's delay.
+
+The code sets one `Processing ...` status, creates a fresh module worker (which initializes its own WASM instance), then reads files sequentially with `await file.arrayBuffer()` before preparing the selection. It has no per-file progress; after worker completion, the main thread builds the prepared selection, imports it, and renders the directory. Repeated byte copies exist across the WASM import/return and tape-store boundaries, but the representative 1.94 MB batch measures fast locally. Most likely remaining distinctions are delay opening/navigating/selecting/closing the browser picker versus time spent after the `Processing ...` status; a different, much larger or ZIP-heavy corpus and remote/slow storage could also change timings. No code changed. For the next occurrence, capture elapsed time separately before and after the picker closes and note the processing status, file count/total bytes, ZIP presence, and storage location.
+
+## Starting release WASM with Extended WebGPU - 2026-11-27
+
+Rebuilt the release `wasm32-unknown-unknown` library and regenerated web bindings with `wasm-bindgen` 0.2.130. Started the local static server on port 8000, opened the Extended WebGPU browser page, and started the machine. Verified that the renderer status is Extended WebGPU and the BASIC prompt is detected. Generated WASM and binding files are Git-ignored under `target/`; no application source changed.
 
 ## Release WASM with Extended WebGPU - 2026-11-22
 
