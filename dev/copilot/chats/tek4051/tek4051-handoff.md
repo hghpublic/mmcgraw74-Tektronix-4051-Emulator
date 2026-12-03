@@ -1,6 +1,10 @@
 # Tektronix 4051 Emulator Handoff
 
-Updated: 27 November 2026 (Release WASM emulator is running with Extended WebGPU at `http://127.0.0.1:8000/dev/src/4051-Emulator/rs/4051-Emulator-rs/platforms/wasm/browser/?renderer=extended&build=20261127-1933`; BASIC prompt detected. Flash Drive import investigation found the shared directory's 91-file Battlestar set imports in 32–35 ms after selection in isolated Chromium; the user's reported delay was not reproduced.)
+Updated: 3 December 2026 (Release WASM emulator is running with Extended WebGPU at `http://127.0.0.1:8000/dev/src/4051-Emulator/rs/4051-Emulator-rs/platforms/wasm/browser/?renderer=extended&build=20261203-1954`; BASIC prompt detected.)
+
+## Starting release WASM with Extended WebGPU - 2026-12-03
+
+Rebuilt the release `wasm32-unknown-unknown` library and regenerated web bindings with `wasm-bindgen` 0.2.130. Started the local static server on port 8000, opened the Extended WebGPU page, and started the machine. Verified Extended WebGPU is active and the BASIC prompt is detected. Resolved pre-existing conflict markers in this handoff by preserving the newer 27 November status and retaining the distinct 20 November run as dated history. Generated WASM and binding files are Git-ignored under `target/`; no application source changed.
 
 ## Investigating slow Flash Drive imports - 2026-11-27
 
