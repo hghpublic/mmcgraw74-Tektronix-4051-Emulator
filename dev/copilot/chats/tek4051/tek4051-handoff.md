@@ -1,6 +1,5 @@
 # Tektronix 4051 Emulator Handoff
 
-<<<<<<< Updated upstream
 Updated: 27 November 2026 (Release WASM emulator is running with Extended WebGPU at `http://127.0.0.1:8000/dev/src/4051-Emulator/rs/4051-Emulator-rs/platforms/wasm/browser/?renderer=extended&build=20261127-1933`; BASIC prompt detected. Flash Drive import investigation found the shared directory's 91-file Battlestar set imports in 32–35 ms after selection in isolated Chromium; the user's reported delay was not reproduced.)
 
 ## Investigating slow Flash Drive imports - 2026-11-27
@@ -62,9 +61,6 @@ The Tools > Editor tab is implemented. Rust validates numbered printable-ASCII s
 Validation passed: `cargo fmt --all -- --check`, strict WASM-feature Clippy for the library and `wasm_api` integration target, the two focused editor `wasm_api` tests, release WASM build/bind, Typst compilation, and focused Playwright editor/layout tests (11/11; the editor-only rerun passed 4/4). The complete library unit-test build remains blocked by a pre-existing stale `include_bytes!` reference to the missing `platforms/wasm/browser-tests/test-scripts/21     ASCII   PROG [H-LINES] 680.bas` in `platforms/wasm/tests.rs`; the fixture was not changed. The required performance review found no CPU/bus/render-loop changes, but has no matched runtime measurements, so performance remains inconclusive. The active integrated browser page on port 8000 was not touched.
 
 WASM bindings and Playwright outputs, plus `target/tek4051-wasm-doc-review.pdf`, are under Git-ignored `target/`. Next useful step: run the WASM library unit tests after reconciling the stale fixture path, then use the Editor tab in the preserved emulator page when the user is ready.
-=======
-Updated: 20 November 2026 (fresh release WASM page running with WebGPU at x1; BASIC prompt detected).
->>>>>>> Stashed changes
 
 ## Commit organization - 2026-11-19
 
@@ -76,7 +72,6 @@ The latest post-fix native Release/WebGPU app was launched with `cargo run --loc
 
 ## WASM browser process
 
-<<<<<<< Updated upstream
 The release WASM was rebuilt and rebound with the workspace-local `wasm-bindgen` 0.2.130. The local Python static server is running on port 8000. The vector-width validation page is `?renderer=extended&build=20261121-2301-vector-stroke` (page ID `85fc7685-a312-4f40-9401-6f870dfdc8cc`). The latest snapshot showed Extended WebGPU active, Vector selected, the BASIC prompt, x50, and 91 stored Flash Drive files; file 37 was selected and the status said its program launch was requested. Preserve this browser state and do not reload or clear its storage. The mode probe returned `vector` with no CSS canvas transform, confirming the vector path is active. The Test-tab explanatory status had remained stale at “Raster” after mode selection. The original page `70794751-5047-4895-a6ca-c1b8827127bb` was not changed during this validation. Generated WASM, bindings, Playwright output, and the locally installed CLI under `target/` are Git-ignored.
 
 ## High-definition vector zoom requirements audit - 2026-11-20
@@ -94,9 +89,10 @@ The browser runner enters lines through the sequenced keyboard and observes pend
 An expanded 42-line BASIC version exceeded the browser test's 12-minute completion timeout and was discarded in favor of the compact loop program. Current follow-ups: preserve/restore BASIC lines that the Test tab overwrites, and ensure blur/cancellation cannot make an interrupted test report success. The API test was manually reviewed and also reviewed by the Rust Test Quality Reviewer with no findings.
 
 The user-provided 446×351 screenshot showed two missing interior lines per axis although the earlier scan found all lines in the 1046×830 backing buffer. The initial thicker-stroke workaround did not fix the general downscaling behavior. The final change uses filtered canvas scaling and single decimal-coordinate grid strokes; this preserves thin lines as fractional coverage. The user confirmed the earlier grid looked correct and then asked for the general downscaling behavior; the filtered result now passes both the focused CPU regression and an Extended WebGPU browser run. The screenshot is at `dev/images/202611202108/file.png`.
-=======
+
+### Earlier release WASM run - 2026-11-20
+
 The release WASM was rebuilt for the RTC fix with `cargo build -p tek4051-emulator --target wasm32-unknown-unknown --no-default-features --features wasm --release` and rebound with `wasm-bindgen` 0.2.130. The Python static server remains at `http://127.0.0.1:8000`. The earlier release page at `?rtc-fixed=20261119-2105` (page ID `7716400d-22af-4377-82be-23c90a36fda4`) completed the Pi benchmark with one digit, returned to the BASIC prompt, and showed I/O off with no runtime error. The latest browser page IDs from the 20 November controls preview were no longer available. Opened a fresh release page at `http://127.0.0.1:8000/dev/src/4051-Emulator/rs/4051-Emulator-rs/platforms/wasm/browser/?release-webgpu=20261120-0252` (page ID `0a17aa2e-53a1-4bcb-8399-65c334aa3e01`); it initialized WebGPU, was started, and reached the BASIC prompt at x1 with POWER on. Generated WASM, bindings, Playwright output, and the locally installed CLI under `target/` are Git-ignored.
->>>>>>> Stashed changes
 
 ## WASM RTC clock failure
 
